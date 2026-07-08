@@ -1,0 +1,26 @@
+{
+  "name": "oh-my-blog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "个人博客系统 - 极客技术风",
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "e2e": "pnpm --filter @oh-my-blog/e2e test",
+    "db:generate": "pnpm --filter @oh-my-blog/api prisma generate",
+    "db:migrate": "pnpm --filter @oh-my-blog/api prisma migrate dev",
+    "db:push": "pnpm --filter @oh-my-blog/api prisma db push",
+    "db:studio": "pnpm --filter @oh-my-blog/api prisma studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  }
+}

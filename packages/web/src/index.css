@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 极客技术风 - CSS 变量 */
+:root {
+  /* 浅色主题 */
+  --color-bg: #f8fafc;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-primary: #06b6d4;
+  --color-primary-foreground: #ffffff;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+}
+
+.dark {
+  /* 深色主题（默认） */
+  --color-bg: #0f172a;
+  --color-card: #1e293b;
+  --color-border: #334155;
+  --color-text: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-primary: #06b6d4;
+  --color-primary-foreground: #ffffff;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-bg text-text-main font-mono antialiased;
+  margin: 0;
+  min-height: 100vh;
+}
+
+* {
+  @apply border-border;
+}
+
+a {
+  @apply text-primary hover:opacity-80 transition-opacity;
+}
+
+/* 代码块样式（极客风重点） */
+pre {
+  @apply bg-bg-dark rounded-md p-4 overflow-x-auto my-4;
+  border: 1px solid var(--color-border);
+}
+
+code {
+  @apply font-mono text-sm;
+}
+
+/* 行内代码 */
+:not(pre) > code {
+  @apply bg-bg-dark text-primary px-1.5 py-0.5 rounded;
+  font-size: 0.875em;
+}
+
+/* 文章正文排版 */
+.prose {
+  @apply text-text-main leading-relaxed;
+}
+
+.prose h1 {
+  @apply text-2xl font-bold mt-6 mb-4;
+}
+
+.prose h2 {
+  @apply text-xl font-bold mt-5 mb-3;
+}
+
+.prose h3 {
+  @apply text-lg font-semibold mt-4 mb-2;
+}
+
+.prose p {
+  @apply my-3;
+}
+
+.prose ul {
+  @apply list-disc list-inside my-3;
+}
+
+.prose ol {
+  @apply list-decimal list-inside my-3;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-primary pl-4 italic text-text-secondary my-3;
+}
+
+.prose a {
+  @apply text-primary underline;
+}
+
+.prose img {
+  @apply rounded-md max-w-full h-auto my-4;
+}
+
+.prose table {
+  @apply w-full border-collapse my-4;
+}
+
+.prose th,
+.prose td {
+  @apply border border-border p-2;
+}
+
+.prose th {
+  @apply bg-bg-dark font-semibold;
+}
+
+/* MDEditor 预览区列表样式修复
+   @uiw/react-md-editor 默认把 ol/ul 的 list-style-type 设为 none，
+   导致有序列表的数字标记和无序列表的项目符号不显示。
+   这里恢复默认的列表样式。 */
+.wmde-markdown ol {
+  list-style: decimal;
+  padding-left: 2em;
+}
+
+.wmde-markdown ul {
+  list-style: disc;
+  padding-left: 2em;
+}
+
+.wmde-markdown li {
+  list-style: inherit;
+}
