@@ -1,5 +1,5 @@
-import { prisma } from '../src/lib/prisma.js'
-import { hashPassword } from '../src/lib/auth.js'
+import { prisma } from './lib/prisma.js'
+import { hashPassword } from './lib/auth.js'
 
 async function main() {
   // 1. 确保管理员账号存在

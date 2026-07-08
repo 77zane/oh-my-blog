@@ -72,8 +72,11 @@ uploadRoutes.post('/', requireAuth, async (c) => {
   const buffer = Buffer.from(await file.arrayBuffer())
   await fs.writeFile(filePath, buffer)
 
-  // 构建访问 URL（用相对路径，前后端同源部署时自动正确，跨域时由前端拼接 baseURL）
-  const url = `/uploads/${filename}`
+  // 构建访问 URL
+  // 部署到子路径时（BASE_PATH 非空），URL 需要带 BASE_PATH 前缀
+  // 这样前端 markdown 中渲染 <img src="/blog/uploads/xxx.jpg"> 时浏览器请求正确路径
+  const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/$/, '')
+  const url = `${BASE_PATH}/uploads/${filename}`
 
   // 存入数据库
   const image = await prisma.image.create({

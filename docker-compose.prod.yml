@@ -1,0 +1,69 @@
+# 生产环境 docker-compose
+# 用法：docker compose up -d
+#
+# 服务：
+#   - postgres: PostgreSQL 16 数据库
+#   - app:      API + 前端 SPA（端口 8081 对外）
+#
+# 注意：.env 文件需要在此目录下创建（参考 .env.production.example）
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: oh-my-blog-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-oh_my_blog}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-oh_my_blog}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    # 不暴露端口给宿主机，只在 Docker 网络内可访问（更安全）
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # 构建时使用宿主机代理（用于下载 npm 包，例如 http://host.docker.internal:7890）
+        # 仅构建时使用，不影响运行时容器
+        HTTP_PROXY: ${BUILD_PROXY:-}
+        HTTPS_PROXY: ${BUILD_PROXY:-}
+        NO_PROXY: localhost,127.0.0.1,postgres
+        # 前端构建时的 base 路径（部署到子路径 /blog/ 下）
+        # Vite 会把所有静态资源引用路径加上该前缀
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
+    container_name: oh-my-blog-app
+    restart: unless-stopped
+    ports:
+      - "8081:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-oh_my_blog}?schema=public"
+      SESSION_SECRET: ${SESSION_SECRET}
+      UPLOAD_DIR: /app/uploads
+      PUBLIC_DIR: ./packages/api/public
+      # 后端运行时的 base 路径，所有 API/静态资源路由都挂到该前缀下
+      # 必须与 VITE_BASE_PATH 保持一致（前端 fetch 用 baseURL + /api/xxx，后端路由匹配 BASE_PATH + /api/xxx）
+      BASE_PATH: ${BASE_PATH:-}
+    volumes:
+      # 持久化上传的图片
+      - ./uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  postgres_data:

@@ -7,9 +7,17 @@ export interface ClientConfig {
 }
 
 // 默认配置
-// baseURL 为空字符串时使用相对路径，由前端的开发代理或生产环境的反向代理转发
+// 浏览器环境：使用 import.meta.env.BASE_URL（Vite 注入，等于 vite.config.ts 的 base）
+//   - 生产部署到子路径时 base='/blog/'，去掉末尾斜杠后为 '/blog'，与 API 路径 '/api/xxx' 拼接得到 '/blog/api/xxx'
+//   - 本地开发 base='/'，去掉末尾斜杠后为 ''，与 '/api/xxx' 拼接得到 '/api/xxx'
+// 注意：必须去掉末尾斜杠，否则 baseURL='/blog/' + path='/api/posts' 会得到 '/blog//api/posts'（双斜杠）
+// Node 环境（集成测试）：使用 API_BASE_URL 环境变量或默认 http://localhost:3001
+const browserBaseURL = (import.meta.env.BASE_URL ?? '').replace(/\/$/, '')
 const defaultConfig: ClientConfig = {
-  baseURL: typeof window !== 'undefined' ? '' : 'http://localhost:3001',
+  baseURL:
+    typeof window !== 'undefined'
+      ? browserBaseURL
+      : (process.env.API_BASE_URL || 'http://localhost:3001'),
 }
 
 // 简单的 Cookie 存储（用于 Node 环境的集成测试）

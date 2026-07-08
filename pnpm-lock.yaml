@@ -67,6 +67,9 @@ importers:
       typescript:
         specifier: ^5.7.2
         version: 5.9.3
+      vite:
+        specifier: ^6.0.7
+        version: 6.4.3(@types/node@26.1.0)(jiti@2.7.0)(tsx@4.23.0)
       vitest:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@26.1.0)
@@ -4443,6 +4446,20 @@ snapshots:
       '@types/node': 22.20.0
       fsevents: 2.3.3
       jiti: 1.21.7
+      tsx: 4.23.0
+
+  vite@6.4.3(@types/node@26.1.0)(jiti@2.7.0)(tsx@4.23.0):
+    dependencies:
+      esbuild: 0.25.12
+      fdir: 6.5.0(picomatch@4.0.5)
+      picomatch: 4.0.5
+      postcss: 8.5.16
+      rollup: 4.62.2
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 26.1.0
+      fsevents: 2.3.3
+      jiti: 2.7.0
       tsx: 4.23.0
 
   vitest@2.1.9(@types/node@22.20.0):

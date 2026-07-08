@@ -13,10 +13,10 @@
     "lint": "eslint src --ext .ts",
     "typecheck": "tsc --noEmit",
     "prisma": "prisma",
-    "seed": "tsx --env-file=../../.env prisma/seed.ts"
+    "seed": "tsx --env-file=../../.env src/seed.ts"
   },
   "prisma": {
-    "seed": "tsx --env-file=../../.env prisma/seed.ts"
+    "seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.2.1",

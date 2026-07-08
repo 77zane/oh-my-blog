@@ -39,10 +39,14 @@ export function getSession(c: Context): SessionData | null {
 }
 
 // 设置 session
+// secure 由 SECURE_COOKIE 环境变量控制（默认 false）
+//   - 部署在 HTTP 下时必须设为 false
+//     否则浏览器会丢弃带 Secure 标记的 cookie，导致登录后 session 立即丢失
+//   - 部署在 HTTPS 下时设为 true，更安全
 export function setSession(c: Context, data: SessionData): void {
   setCookie(c, SESSION_COOKIE_NAME, encodeSession(data), {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: process.env.SECURE_COOKIE === 'true',
     sameSite: 'Lax',
     maxAge: SESSION_MAX_AGE,
     path: '/',
