@@ -1,6 +1,8 @@
 # oh-my-blog
 
 > 一个面向开发者的极客风格个人博客系统，TypeScript 全栈 + Monorepo 架构，TDD 驱动开发。
+>
+> 这是一个用时 6 小时、通过 Vibe Coding 完成的 Blog 项目。
 
 ## 技术栈
 
@@ -44,6 +46,20 @@ packages/
 - Markdown 编辑器（实时预览、图片粘贴/拖拽上传）
 - 分类管理（增删改查）
 - 文章支持草稿/已发布两种状态
+
+## 项目展示
+
+### 浏览页
+
+![oh-my-blog 浏览页](./docs/images/blog-browse-page.png)
+
+### 管理页面
+
+![oh-my-blog 管理页面](./docs/images/blog-admin-page.png)
+
+### 编辑页
+
+![oh-my-blog 编辑页](./docs/images/blog-editor-page.png)
 
 ## 快速开始
 
